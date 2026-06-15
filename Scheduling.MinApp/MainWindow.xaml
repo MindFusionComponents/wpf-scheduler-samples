@@ -1,0 +1,38 @@
+﻿<Window x:Class="MindFusion.Scheduling.Wpf.Samples.CS.MinApp.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:planner="http://mindfusion.eu/scheduling/wpf"
+    Title="MindFusion.Scheduling for WPF Sample: Minimal Application" Height="358" Width="360" Icon="/MinApp;component/App.ico">
+    <Grid>
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition />
+        </Grid.RowDefinitions>
+
+        <ToolBar>
+            <Button Width="20" Margin="0,0" Height="20" Click="button1_Click">
+				<Image Source="/MinApp;component/Resources/0.png"></Image>
+			</Button>
+            <Button Width="20" Margin="0,0" Height="20" Click="button2_Click">
+				<Image Source="/MinApp;component/Resources/1.png"></Image>
+			</Button>
+            <Button Width="20" Margin="0,0" Height="20" Click="button3_Click">
+				<Image Source="/MinApp;component/Resources/3.png"></Image>
+			</Button>
+            <Button Width="20" Margin="0,0" Height="20" Click="button4_Click">
+				<Image Source="/MinApp;component/Resources/2.png"></Image>
+			</Button>
+            <Button Width="20" Margin="0,0" Height="20" Click="button5_Click">
+				<Image Source="/MinApp;component/Resources/4.png"></Image>
+			</Button>
+            <Border Width="1" Margin="2" BorderThickness="0" Background="DodgerBlue" />
+            <Button Width="20" Margin="0,0" Height="20" Click="button6_Click">
+				<Image Source="/MinApp;component/Resources/5.png"></Image>
+			</Button>
+        </ToolBar>
+
+        <planner:Calendar Name="calendar1" Grid.Row="1" Theme="Windows2003" CurrentView="WeekRange" />
+
+    </Grid>
+</Window>

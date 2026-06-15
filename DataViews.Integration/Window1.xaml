@@ -1,0 +1,129 @@
+﻿<Window x:Class="MindFusion.DataViews.Wpf.Samples.CS.Integration.Window1"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+	xmlns:local="clr-namespace:MindFusion.DataViews.Wpf.Samples.CS.Integration"
+	xmlns:dataviews="http://mindfusion.eu/dataviews/wpf"
+	xmlns:planner="http://mindfusion.eu/scheduling/wpf"
+    Title="MindFusion.DataViews for WPF Samples: Integration"
+	Height="600" Width="800" WindowState="Maximized"
+		Name="MainWindow">
+	<Window.Resources>
+		<ResourceDictionary>
+			<ResourceDictionary.MergedDictionaries>
+				<ResourceDictionary Source="/MindFusion.DataViews.Wpf;component/Themes/Vista.xaml"/>
+			</ResourceDictionary.MergedDictionaries>
+		</ResourceDictionary>
+	</Window.Resources>
+	<Grid Name="LayoutRoot">
+		<Grid.Resources>
+			<Style TargetType="{x:Type dataviews:HeadersPresenter}">
+				<Setter Property="FontFamily" Value="Arial"/>
+				<Setter Property="FontWeight" Value="Bold" />
+				<Setter Property="Background" Value="{DynamicResource ColumnHeaderBackgroundBrush}"/>
+			</Style>
+		</Grid.Resources>
+		<Grid.RowDefinitions>
+			<RowDefinition Height="Auto"/>
+			<!-- Menu -->
+			<RowDefinition Height="80" />
+			<!-- Sample info -->
+			<RowDefinition />
+			<!-- Calendar & ResourceChart-->
+			<RowDefinition Height="4"/>
+			<!-- Splitter -->
+			<RowDefinition />
+			<!-- ActivityChart -->
+		</Grid.RowDefinitions>
+		<Grid.ColumnDefinitions>
+			<ColumnDefinition />
+			<ColumnDefinition Width="4"/>
+			<ColumnDefinition />
+		</Grid.ColumnDefinitions>
+		<!-- Main menu -->
+		<Menu Name="MainMenu" Grid.Row="0" Grid.ColumnSpan="3">
+			<MenuItem Header="View">
+				<MenuItem Header="Theme">
+					<MenuItem Header="Generic" Click="ThemeItem_Click"/>
+					<MenuItem Header="Vista" Click="ThemeItem_Click" />
+					<MenuItem Header="WindowsBlue" Click="ThemeItem_Click"/>
+				</MenuItem>
+				<MenuItem Header="Calendar View">
+					<MenuItem Header="SingleMonth" Click="CalendarView_Click" />
+					<MenuItem Header="MonthRange" Click="CalendarView_Click" />
+					<MenuItem Header="WeekRange" Click="CalendarView_Click" />
+					<MenuItem Header="Timetable" Click="CalendarView_Click" />
+					<MenuItem Header="ResourceView" Click="CalendarView_Click"/>
+				</MenuItem>
+			</MenuItem>
+			<MenuItem Header="Options">
+				<MenuItem Header="Hide Calendar" IsCheckable="True" Checked="Hide_Checked" Unchecked="Hide_Unchecked" />
+				<MenuItem Header="Hide ResourceChart" IsCheckable="True" Checked="Hide_Checked" Unchecked="Hide_Unchecked" />
+				<MenuItem Header="Hide ActivityChart" IsCheckable="True" Checked="Hide_Checked" Unchecked="Hide_Unchecked"/>
+			</MenuItem>
+		</Menu>
+		<!-- Sample desctiption -->
+		<ScrollViewer Grid.Row="1" Grid.ColumnSpan="3" Background="White">
+			<Border Padding="2" Margin="1" BorderThickness="1" BorderBrush="{DynamicResource BorderBrush}">
+				<TextBlock TextWrapping="WrapWithOverflow" Margin="0" Padding="4">This sample shows one way to integrate MindFusion.Scheduling <Bold>Calendar</Bold> with MindFusion.DataViews <Bold>ActivityChart</Bold> and <Bold>ResourceChart</Bold>. The three <Italic>Views</Italic> share the same <Italic>Model</Italic> - in this case MindFusion.Scheduling.<Bold>Schedule</Bold>.</TextBlock>
+			</Border>
+		</ScrollViewer>
+
+		<!-- Grid splitters -->
+		<GridSplitter Grid.Row="2" Grid.Column="1" ResizeDirection="Columns" Width="4" Height="Auto"
+					  HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Background="Transparent"/>
+		<GridSplitter Grid.Row="3" Grid.ColumnSpan="3" ResizeDirection="Rows" Width="Auto" Height="4"
+					  HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Background="Transparent"/>
+
+		<!-- Planner -->
+		<Border Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="1"
+				Padding="2" Margin="2,2,0,0" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+			<planner:Calendar Name="planner" Theme="Vista" CurrentView="SingleMonth"
+							  HorizontalAlignment="Stretch" BorderBrush="Black" 
+							  VisibleDateChanged="planner_VisibleDateChanged"
+							  Date="{Binding ElementName=activityView, Path=RelativeTimelineDate, Mode=TwoWay}">
+			</planner:Calendar>
+		</Border>
+
+		<!-- Activity view -->
+		<Border Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="3"
+				Padding="2" Margin="2,0,2,2" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+			<dataviews:ActivityChart Name="activityView" EnableDependencies="False" TimelineDateTimeUnitsBefore="0"
+									 ActivityNameExpression="HeaderText"
+									 ActivityStartTimeExpression="StartTime"
+									 ActivityEndTimeExpression="EndTime"
+									 
+									 ResourceTitleExpression="Name"
+									 
+									 AllocationActivityExpression="Item"
+									 AllocationResourceExpression="Resource"
+									 AllocationStartTimeExpression="StartTime"
+									 AllocationEndTimeExpression="EndTime">
+				<dataviews:ActivityChart.TimelineHeader>
+					<dataviews:TimelineHeader CellWidth="50">
+						<dataviews:TimelineHeader.BottomTimelineSettings>
+							<dataviews:TimelineSettings Unit="Day" UnitCount="1" Format="d ddd"/>
+						</dataviews:TimelineHeader.BottomTimelineSettings>
+					</dataviews:TimelineHeader>
+				</dataviews:ActivityChart.TimelineHeader>
+
+			</dataviews:ActivityChart>
+		</Border>
+
+		<!-- Resource view -->
+		<Border Grid.Row="2" Grid.Column="2" Grid.ColumnSpan="1"
+				Padding="2" Margin="0,2,2,0" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1"
+				>
+			<dataviews:ResourceChart Name="resourceView" LeftPanelWidth="100" HorizontalAlignment="Stretch"
+									 RelativeTimelineDate="{Binding ElementName=activityView, Path=RelativeTimelineDate, Mode=TwoWay}"
+									 TimelineDateTimeUnitsBefore="0">
+				<dataviews:ResourceChart.TimelineHeader>
+					<dataviews:TimelineHeader CellWidth="50">
+						<dataviews:TimelineHeader.BottomTimelineSettings>
+							<dataviews:TimelineSettings Unit="Day" UnitCount="1" Format="d ddd"/>
+						</dataviews:TimelineHeader.BottomTimelineSettings>
+					</dataviews:TimelineHeader>
+				</dataviews:ResourceChart.TimelineHeader>
+			</dataviews:ResourceChart>
+		</Border>
+	</Grid>
+</Window>

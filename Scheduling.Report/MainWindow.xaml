@@ -1,0 +1,35 @@
+﻿<Window x:Class="MindFusion.Scheduling.Wpf.Samples.CS.Report.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+	xmlns:planner="http://mindfusion.eu/scheduling/wpf"
+    Title="MindFusion.Scheduling for WPF Sample: Report" Height="600" Width="800" Icon="/Report;component/App.ico">
+    <Grid>
+
+		<Grid.RowDefinitions>
+			<RowDefinition Height="Auto"/>
+			<RowDefinition Height="70" />
+			<RowDefinition />
+		</Grid.RowDefinitions>
+
+		<Menu Height="22" Name="_mainMenu" VerticalAlignment="Top">
+			<MenuItem Header="Report" Name="_menuItemReport">
+				<MenuItem Header="_Options" Name="_menuItemOptions" Click="_menuItemOptions_Click" />
+				<Separator />
+				<MenuItem Header="P_review" Name="_menuItemPreview" Click="_menuItemPreview_Click" />
+				<MenuItem Header="_Print" Name="_menuItemPrint" Click="_menuItemPrint_Click" />
+			</MenuItem>
+			<MenuItem Header="Create Appointments" Name="_menuItemCreateAppointments" Click="_menuItemCreateAppointments_Click" />
+		</Menu>
+
+		<TextBlock Grid.Row="1" Text="" TextWrapping="Wrap" Padding="6">
+			Create several items for different contacts using the 'Create Appointments' menu item or manually -
+			in the Timetable below, then choose either Print or Preview from the menu to print or preview an
+			automatically generated report.<LineBreak />
+			You can adjust some report settings from the Options dialog. Many more customizations have been
+			done through code, including custom coloring and custom values (Duration).
+		</TextBlock>
+
+		<planner:Calendar Grid.Row="2" x:Name="calendar" Theme="Silver" CurrentView="Timetable" />
+
+	</Grid>
+</Window>

@@ -1,0 +1,59 @@
+﻿<Window x:Class="MindFusion.Scheduling.Wpf.Samples.CS.LinearMonthView.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:planner="http://mindfusion.eu/scheduling/wpf"
+    Title="MindFusion.Scheduling for WPF Sample: Linear Month View" Height="503" Width="952" Icon="/LinearMonthView;component/App.ico">
+    <Grid>
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="70" />
+            <RowDefinition />
+        </Grid.RowDefinitions>
+
+		<ScrollViewer>
+			<TextBlock Padding="0" Margin="4">
+				This view demonstrates the Linear cell layout in the <Bold>SingleMonth</Bold> and
+				<Bold>MonthRange</Bold> views.
+			</TextBlock>
+		</ScrollViewer>
+
+		<planner:Calendar Grid.Row="1" Name="calendar" Theme="Lila" CurrentView="MonthRange" ButtonOffset="4">
+			<planner:Calendar.MonthSettings>
+				<planner:MonthSettings CellLayout="Linear">
+					<planner:MonthSettings.DaySettings>
+						<planner:CellSettings HeaderSize="20">
+							<planner:CellSettings.CalendarStyle>
+								<planner:CalendarStyle Margin="0,0,-1,-1" BorderThickness="1,0,1,0" />
+							</planner:CellSettings.CalendarStyle>
+							<planner:CellSettings.HeaderStyle>
+								<planner:CalendarStyle>
+									<planner:CalendarStyle.Background>
+										<LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+											<LinearGradientBrush.GradientStops>
+												<GradientStop Offset="0" Color="Violet" />
+												<GradientStop Offset="1" Color="White" />
+											</LinearGradientBrush.GradientStops>
+										</LinearGradientBrush>
+									</planner:CalendarStyle.Background>
+								</planner:CalendarStyle>
+							</planner:CellSettings.HeaderStyle>
+						</planner:CellSettings>
+					</planner:MonthSettings.DaySettings>
+					<planner:MonthSettings.SelectedElementsStyle>
+						<planner:CalendarStyle Margin="0,0,-1,-1" BorderThickness="1,0,1,0" />
+					</planner:MonthSettings.SelectedElementsStyle>
+					<planner:MonthSettings.SubHeaderStyle>
+						<planner:CalendarStyle FontSize="10" BorderThickness="1" />
+					</planner:MonthSettings.SubHeaderStyle>
+					<planner:MonthSettings.HeaderStyle>
+						<planner:CalendarStyle Margin="0,0,1,0" />
+					</planner:MonthSettings.HeaderStyle>
+				</planner:MonthSettings>
+			</planner:Calendar.MonthSettings>
+			<planner:Calendar.MonthRangeSettings>
+				<planner:MonthRangeSettings NumberOfMonths="3" MonthsPerRow="1" VisibleRows="3" ScrollInterval="3" />
+			</planner:Calendar.MonthRangeSettings>
+		</planner:Calendar>
+
+	</Grid>
+</Window>

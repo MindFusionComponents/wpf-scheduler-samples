@@ -1,0 +1,67 @@
+﻿<Window x:Class="MindFusion.Scheduling.Wpf.Samples.CS.CustomTimetableGrid.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+				xmlns:p="http://mindfusion.eu/scheduling/wpf"
+				xmlns:l="clr-namespace:MindFusion.Scheduling.Wpf.Samples.CS.CustomTimetableGrid"
+        Title="MindFusion.Scheduling for WPF Sample: Custom Timetable Grid" Height="600" Width="800" Icon="/CustomTimetableGrid;component/App.ico">
+	<Window.CommandBindings>
+		<CommandBinding Command="BrowseBack" Executed="OnBrowseBack" CanExecute="CanBrowseBack" />
+		<CommandBinding Command="BrowseForward" Executed="OnBrowseForward" CanExecute="CanBrowseForward" />
+	</Window.CommandBindings>
+	<Grid>
+		<l:NavigationControl Header="{Binding Path=Date, ElementName=calendar, StringFormat='MMMM dd, yyyy'}">
+			<l:NavigationControl.Content>
+				<p:Calendar x:Name="calendar" Background="#E3EFFF" CurrentView="Timetable">
+					<p:Calendar.ItemSettings>
+						<p:ItemSettings MoveBandSize="0" ResizeBandSize="0" Padding="0,0,0,0" />
+					</p:Calendar.ItemSettings>
+					<p:Calendar.TimetableSettings>
+						<p:TimetableSettings TimelineSize="0" ColumnBandSize="0" CellSize="20" ShowWorkTime="False" ItemOffset="1">
+							<p:TimetableSettings.HeaderStyle>
+								<p:CalendarStyle HorizontalAlignment="Stretch" VerticalAlignment="Stretch" FontFamily="Verdana" FontWeight="Normal" Foreground="White" />
+							</p:TimetableSettings.HeaderStyle>
+							<p:TimetableSettings.CellStyle>
+								<p:CalendarStyle BorderBrush="White" />
+							</p:TimetableSettings.CellStyle>
+							<p:TimetableSettings.ColumnHeaderTemplate>
+								<DataTemplate>
+									<Grid Background="#695286">
+										<Grid.ColumnDefinitions>
+											<ColumnDefinition Width="40" />
+											<ColumnDefinition Width="24" />
+											<ColumnDefinition Width="24" />
+											<ColumnDefinition Width="56" />
+											<ColumnDefinition Width="1*" />
+											<ColumnDefinition Width="24" />
+											<ColumnDefinition Width="2*" />
+											<ColumnDefinition Width="32" />
+											<ColumnDefinition Width="72" />
+											<ColumnDefinition Width="72" />
+										</Grid.ColumnDefinitions>
+										<Border Grid.Column="0" BorderBrush="White" BorderThickness="0,0,1,0" />
+										<Border Grid.Column="1" BorderBrush="White" BorderThickness="0,0,1,0" />
+										<Border Grid.Column="2" BorderBrush="White" BorderThickness="0,0,1,0" />
+										<Border Grid.Column="3" BorderBrush="White" BorderThickness="0,0,1,0" />
+										<Border Grid.Column="4" BorderBrush="White" BorderThickness="0,0,1,0" />
+										<Border Grid.Column="5" BorderBrush="White" BorderThickness="0,0,1,0" />
+										<Border Grid.Column="6" BorderBrush="White" BorderThickness="0,0,1,0" />
+										<Border Grid.Column="7" BorderBrush="White" BorderThickness="0,0,1,0" />
+										<Border Grid.Column="8" BorderBrush="White" BorderThickness="0,0,1,0" />
+										<Border Grid.Column="9" BorderBrush="White" BorderThickness="0,0,1,0" />
+										<TextBlock Grid.Column="0" Text="Auth" TextWrapping="Wrap" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="4" />
+										<TextBlock Grid.Column="3" Text="Site" TextWrapping="Wrap" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="4" />
+										<TextBlock Grid.Column="4" Text="Patient" TextWrapping="Wrap" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="4" />
+										<TextBlock Grid.Column="6" Text="Drug" TextWrapping="Wrap" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="4" />
+										<TextBlock Grid.Column="7" Text="Qty" TextWrapping="Wrap" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="4" />
+										<TextBlock Grid.Column="8" Text="Type" TextWrapping="Wrap" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="4" />
+										<TextBlock Grid.Column="9" Text="Status" TextWrapping="Wrap" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="4" />
+									</Grid>
+								</DataTemplate>
+							</p:TimetableSettings.ColumnHeaderTemplate>
+						</p:TimetableSettings>
+					</p:Calendar.TimetableSettings>
+				</p:Calendar>
+			</l:NavigationControl.Content>
+		</l:NavigationControl>
+	</Grid>
+</Window>

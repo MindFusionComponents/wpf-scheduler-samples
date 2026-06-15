@@ -1,0 +1,23 @@
+﻿<Window x:Class="MindFusion.Scheduling.Wpf.Samples.CS.Localization.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:planner="http://mindfusion.eu/scheduling/wpf"
+    Title="MindFusion.Scheduling Sample: Localization"
+	Width="600" Height="400" Icon="/Localization;component/App.ico">
+    <Grid>
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition />
+        </Grid.RowDefinitions>
+
+		<TextBlock TextWrapping="Wrap">
+			This sample demonstrates how to localize the built-in forms.
+			Create an appointment by selecting date range and typing;
+			double click it to open localized form.
+		</TextBlock>
+
+		<planner:Calendar Name="calendar" Grid.Row="1" Theme="Light" CurrentView="WeekRange" />
+
+    </Grid>
+</Window>

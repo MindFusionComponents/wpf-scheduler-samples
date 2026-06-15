@@ -1,0 +1,103 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<localization>
+  <NewFormHeader>Neuer Termin</NewFormHeader>
+  <EditFormHeader>Neuer Termin - bearbeiten</EditFormHeader>
+  <NewRecurrenceFormHeader>Wiederkehr</NewRecurrenceFormHeader>
+  <EditRecurrenceFormHeader>Wiederkehr - bearbeiten</EditRecurrenceFormHeader>
+  <CueFormHeader>versteckte Termine</CueFormHeader>
+  <DateCaption>Datum</DateCaption>
+  <DatesCaption>Datum</DatesCaption>
+  <SubjectCaption>Thema</SubjectCaption>
+  <StartTimeCaption>Beginnzeit</StartTimeCaption>
+  <EndTimeCaption>Endzeit</EndTimeCaption>
+  <AllDayEventCaption>ganztägig</AllDayEventCaption>
+  <ReminderCaption>Erinnerung</ReminderCaption>
+  <DetailsCaption>Termindetails</DetailsCaption>
+  <ContactsCaption>Kontakte</ContactsCaption>
+  <TodayCaption>Heute</TodayCaption>
+  <LocationCaption>Standort</LocationCaption>
+  <PatternCaption>wiederholt</PatternCaption>
+  <RangeCaption>Alle wiederholen</RangeCaption>
+  <EveryCaption>jeder</EveryCaption>
+  <OfEveryCaption>an jedem</OfEveryCaption>
+  <StartCaption>Beginn</StartCaption>
+  <NoEndCaption>kein Enddatum</NoEndCaption>
+  <EndAfterCaption>wiederholen</EndAfterCaption>
+  <EndDateCaption>bis</EndDateCaption>
+  <SaveButtonCaption>Speichern</SaveButtonCaption>
+  <OptionsButtonCaption>Termindetails</OptionsButtonCaption>
+  <CancelButtonCaption>Abbrechen</CancelButtonCaption>
+  <RecurrenceButtonCaption>Wiederkehr</RecurrenceButtonCaption>
+  <DeleteButtonCaption>Löschen</DeleteButtonCaption>
+  <SecondsValue>Sekunden</SecondsValue>
+  <MinuteValue>Minute</MinuteValue>
+  <MinutesValue>Minuten</MinutesValue>
+  <HourValue>Stunde</HourValue>
+  <HoursValue>Stunden</HoursValue>
+  <DayValue>Tage</DayValue>
+  <DaysValue>Tage</DaysValue>
+  <WeeksValue>Wochen</WeeksValue>
+  <MonthValue>Monate</MonthValue>
+  <DailyValue>Täglich</DailyValue>
+  <WeeklyValue>Wöchentlich</WeeklyValue>
+  <MonthlyValue>Monatlich</MonthlyValue>
+  <YearlyValue>Jährlich</YearlyValue>
+  <IntervalValue>mit Intervallschaltung</IntervalValue>
+  <FirstValue>erste</FirstValue>
+  <SecondValue>zweite</SecondValue>
+  <ThirdValue>dritte</ThirdValue>
+  <FourthValue>vierte</FourthValue>
+  <LastValue>letzte</LastValue>
+  <WeekendValue>Wochenende</WeekendValue>
+  <WeekdayValue>Wochentag</WeekdayValue>
+  <RecurrenceDailyOnePattern>Täglich wiederholt.</RecurrenceDailyOnePattern>
+  <RecurrenceDailyTwoPattern>An allen [Days] wiederholt.</RecurrenceDailyTwoPattern>
+  <RecurrenceDailyThreePattern>An jedem Werktag wiederholt.</RecurrenceDailyThreePattern>
+  <RecurrenceDailyFourPattern>An jedem Wochenende Tag wiederholt.</RecurrenceDailyFourPattern>
+  <RecurrenceWeeklyOnePattern>An allen [DaysOfWeek] wiederholt.</RecurrenceWeeklyOnePattern>
+  <RecurrenceWeeklyTwoPattern>An jeder [Weeks] Woche am [DaysOfWeek] wiederholt.</RecurrenceWeeklyTwoPattern>
+  <RecurrenceMonthlyOnePattern>An jedem [DayOfMonth] von jedem [Months] wiederholt.</RecurrenceMonthlyOnePattern>
+  <RecurrenceMonthlyTwoPattern>An jedem [Occurrence] [Day] von jedem [Months] wiederholt.</RecurrenceMonthlyTwoPattern>
+  <RecurrenceYearlyOnePattern>An jedem [DayOfMonth] [MonthOfYear] wiederholt.</RecurrenceYearlyOnePattern>
+  <RecurrenceYearlyTwoPattern>An jedem [Occurrence] [Day] von jedem [MonthOfYear] wiederholt.</RecurrenceYearlyTwoPattern>
+  <RecurrenceIntervalPattern>Mit einem Abstand von [Interval.Days] Tagen [Interval.Hours] Stunden [Interval.Minutes] Minuten [Interval.Seconds] Sekunden wiederholt.</RecurrenceIntervalPattern>
+  <RecurrenceStartDatePattern>vom [StartDate]</RecurrenceStartDatePattern>
+  <RecurrenceEndDatePattern>bis [EndDate]</RecurrenceEndDatePattern>
+  <RecurrenceTimeOnePattern>vom [StartTime] bis [EndTime]</RecurrenceTimeOnePattern>
+  <RecurrenceTimeTwoPattern>um [StartTime]</RecurrenceTimeTwoPattern>
+  <TaskFormHeader>Aufgabe</TaskFormHeader>
+  <TaskPriorityLow>Niedrig</TaskPriorityLow>
+  <TaskPriorityNormal>Normal</TaskPriorityNormal>
+  <TaskPriorityHigh>Hoch</TaskPriorityHigh>
+  <TaskStatusNotStarted>Nicht Gestartet</TaskStatusNotStarted>
+  <TaskStatusInProgress>In Progress</TaskStatusInProgress>
+  <TaskStatusCompleted>Fertig</TaskStatusCompleted>
+  <TaskStatusWaiting>Warten auf jemand anderen</TaskStatusWaiting>
+  <TaskStatusDeferred>Latente</TaskStatusDeferred>
+  <PercentCompleteCaption>% Abgeschlossen</PercentCompleteCaption>
+  <DueDateCaption>Fälligkeitstag</DueDateCaption>
+  <PriorityCaption>Priorität</PriorityCaption>
+  <StartDateCaption>Beginnsdatum</StartDateCaption>
+  <StatusCaption>Status</StatusCaption>
+  <TimeCaption>Zeit</TimeCaption>
+  <OKButtonCaption>OK</OKButtonCaption>
+  <RemoveButtonCaption>Entfernen</RemoveButtonCaption>
+  <WeekValue>Woche</WeekValue>
+  <DurationCaption>Dauer</DurationCaption>
+  <EndCaption>Ende</EndCaption>
+  <DaysCaption>Tage</DaysCaption>
+  <HoursCaption>Stunden</HoursCaption>
+  <MinutesCaption>Minuten</MinutesCaption>
+  <SecondsCaption>Sekunden</SecondsCaption>
+  <MonthsValue>Monat(e)</MonthsValue>
+  <RecurEveryValue>Wiederholt jeder</RecurEveryValue>
+  <OccurrencesValue>Vorkommen</OccurrencesValue>
+  <WeeksOnValue>Woche(n) an</WeeksOnValue>
+  <EveryWeekdayValue>jeder Arbeitstag</EveryWeekdayValue>
+  <EveryWeekendValue>jeder Wochenende Tag</EveryWeekendValue>
+  <TheValue></TheValue>
+  <InvalidRecurrenceIntervalHeader>Ungültige Wiederauftreten</InvalidRecurrenceIntervalHeader>
+  <InvalidRecurrenceIntervalMessage>Das Wiederkehrintervall soll größer als Null sein.</InvalidRecurrenceIntervalMessage>
+  <ConfirmRecurrenceRemoveHeader>Wiederauftreten entfernen</ConfirmRecurrenceRemoveHeader>
+  <ConfirmRecurrenceRemoveMessage>Bestätigen Wiederauftreten Entfernung?</ConfirmRecurrenceRemoveMessage>
+</localization>

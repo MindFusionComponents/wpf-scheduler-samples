@@ -1,0 +1,10 @@
+﻿<Window x:Class="MindFusion.Scheduling.Wpf.Samples.CS.Tutorial4.Window1"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+	xmlns:planner="http://mindfusion.eu/scheduling/wpf"
+    Title="Window1" Height="500" Width="600" Icon="/Tutorial4;component/App.ico">
+    <Grid>
+        <planner:Calendar Name="calendar" CurrentView="WeekRange" Theme="Silver"
+			Date="1, 1, 2010" EndDate="5, 1, 2010" ItemClick="calendar_ItemClick" />
+    </Grid>
+</Window>

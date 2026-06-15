@@ -1,0 +1,233 @@
+﻿<Window x:Class="MindFusion.DataViews.Wpf.Samples.CS.Demo.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:dataviews="http://mindfusion.eu/dataviews/wpf"
+	xmlns:ui="clr-namespace:MindFusion.UI.Wpf;assembly=MindFusion.UI.Wpf"
+    WindowState="Maximized"
+    Title="MindFusion.DataViews for WPF Samples: Demo" Height="768" Width="1024"
+	DataContext="{Binding RelativeSource={RelativeSource Self}}">
+	<Window.Resources>
+		<ResourceDictionary>
+			<ContextMenu x:Key="activityContextMenu" Placement="MousePoint">
+				<MenuItem Header="Add subactivity" Click="CreateSubactivity_Click" />
+				<MenuItem Header="Delete activity" Click="DeleteActivity_Click" />
+				<MenuItem Header="Collapse" Click="ExpandCollapse_Click"/>
+				<MenuItem Header="Allocate resource" />
+				<MenuItem Header="Deallocate resource" />
+			</ContextMenu>
+			<ContextMenu x:Key="dependencyContextMenu" Placement="MousePoint">
+				<MenuItem Header="Change type" Click="DependencyType_Click" />
+				<MenuItem Header="Delete dependency" Click="DependencyDelete_Click" />
+			</ContextMenu>
+			<ContextMenu x:Key="resourceContextMenu" Placement="MousePoint">
+				<MenuItem Header="Create new resource" Click="ResourceCreate_Click" />
+				<MenuItem Header="Delete resource" Click="ResourceDelete_Click" />
+			</ContextMenu>
+			<ContextMenu x:Key="aChartContextMenu" Placement="MousePoint">
+				<MenuItem Header="Create new activity" Click="CreateActivity_Click" />
+			</ContextMenu>
+			<ContextMenu x:Key="allocationContextMenu" Placement="MousePoint">
+				<MenuItem Header="Delete allocation" Click="AllocationDelete_Click"/>
+			</ContextMenu>
+			<!-- Assign a style to TimelineHeader instances that will be shared by both charts. -->
+			<Style TargetType="{x:Type dataviews:TimelineHeader}">
+				<Setter Property="AllowDrill" Value="{Binding Path=IsChecked, ElementName=allowDrillTHCheckBox, Mode=TwoWay}"/>
+				<Setter Property="CellWidth" Value="{Binding Path=Value, ElementName=cellWidthSlider, Mode=TwoWay}"/>
+			</Style>
+			<ResourceDictionary.MergedDictionaries>
+				<ResourceDictionary Source="/MindFusion.DataViews.Wpf;component/Themes/Vista.xaml" />
+			</ResourceDictionary.MergedDictionaries>
+		</ResourceDictionary>
+	</Window.Resources>
+	<Grid>
+		<Grid.RowDefinitions>
+			<RowDefinition Height="80"/>
+			<RowDefinition Height="30" />
+			<RowDefinition />
+			<RowDefinition Height="Auto"/>
+		</Grid.RowDefinitions>
+		<Border Grid.Row="0" Padding="2" Margin="2"
+				BorderBrush="LightGray" BorderThickness="1">
+			<ScrollViewer >
+				<TextBlock Padding="0" Margin="3" TextWrapping="Wrap">
+				This sample shows some of the features and functionalities of the <Bold>ActivityChart</Bold> and <Bold>ResourceChart</Bold> controls.<LineBreak/>
+				You can experiment with the controls below to charts to customize various properties of the views and project. There are several context menus, set-up for activities, dependencies, resources and allocations. You can access them by right clicking on the aforementioned items.<LineBreak />
+				Additionally the sample presents a way to validate modifications by respecting activities' participation in dependent correlations.
+				</TextBlock>
+			</ScrollViewer>
+		</Border>
+		<StackPanel Orientation="Horizontal" Grid.Row="1">
+			<Button Margin="3" Padding="2" Name="newProject" Content="New project" Click="newProject_Click">
+				<Button.ToolTip>
+					Create a new empty project
+				</Button.ToolTip>
+			</Button>
+			<Button Margin="3" Padding="2" Name="premadeProject" Content="Premade project" Click="premadeProject_Click">
+				<Button.ToolTip>
+					Load a premade project
+				</Button.ToolTip>
+			</Button>
+			<TextBlock Margin="3" Padding="2" Text="Project completion: "/>
+			<TextBlock Name="totalProgress" Margin="0,3,3,3" Padding="2" FontWeight="Bold" Text="0 %" TextAlignment="Right" Width="56"/>
+			<Button Content="Calculate progress" Margin="3" Padding="2" Click="CalculateProgress_Click" />
+			<TextBlock Text="Project start date: " Margin="3" Padding="2" FontWeight="Bold" />
+			<ui:DateTimePicker Name="startDate" DisplayDate="{Binding Path=ProjectStart, Mode=TwoWay}" Margin="0,5" VerticalAlignment="Center" DisplayDateFormat="Short"/>
+			<TextBlock Text="Project end date: " Margin="3" Padding="2" FontWeight="Bold" />
+			<ui:DateTimePicker Name="endDate" DisplayDate="{Binding Path=ProjectEnd, Mode=TwoWay}" Margin="0,5" VerticalAlignment="Center" DisplayDateFormat="Short"/>
+		</StackPanel>
+		<TabControl Name="tabControl" Grid.Row="2" SelectionChanged="tabControl_SelectionChanged">
+			<TabItem Header="ActivityChart">
+				<dataviews:ActivityChart 
+					Name="activityView"
+
+					ActivityNameExpression="Title"
+					ActivityStartTimeExpression="Start"
+					ActivityEndTimeExpression="Finish"
+					ActivityProgressExpression="Progress"
+					ActivityChildrenExpression="SubTasks"
+
+					ResourceTitleExpression="Title"
+					ResourceDescriptionExpression="Description"
+
+					AllocationActivityExpression="Task"
+					AllocationResourceExpression="Asset"
+					AllocationStartTimeExpression="Start"
+					AllocationEndTimeExpression="End"
+					AllocationProgressExpression="Progress"
+
+					AllowAutoScroll="{Binding Path=IsChecked, ElementName=autoscrollCheckBox}"
+					AllowInfiniteScroll="{Binding Path=IsChecked, ElementName=infinitescrollCheckBox}"
+
+					ShowPopups="{Binding Path=IsChecked, ElementName=popupsCheckBox}" />
+
+			</TabItem>
+			<TabItem Header="ResourceChart">
+				<dataviews:ResourceChart Name="resourceView" />
+			</TabItem>
+		</TabControl>
+		<StackPanel Name="activityPanel" IsEnabled="False" Orientation="Vertical" Grid.Row="3" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+			<StackPanel Margin="5" Orientation="Horizontal">
+				<Button Name="btnExpand" Content="Expand all" Width="80" Margin="3" Padding="2" VerticalAlignment="Top" Click="btnExpand_Click">
+					<Button.ToolTip>
+						Expand/Collapse top level activities in the view.
+					</Button.ToolTip>
+				</Button>
+				<Button Name="btnUndo" Content="Undo" Margin="3" Padding="2" VerticalAlignment="Top">
+					<Button.ToolTip>
+						Undo the last action
+					</Button.ToolTip>
+				</Button>
+				<Button Name="btnRedo" Content="Redo" Margin="3" Padding="2" VerticalAlignment="Top">
+					<Button.ToolTip>
+						Redo the last action
+					</Button.ToolTip>
+				</Button>
+				<Button Name="nonworking" Content="Random new nonworking ranges" Margin="3" Padding="2"  VerticalAlignment="Top" Click="nonworking_Click">
+					<Button.ToolTip>
+						Assign new nonworking time ranges for the project
+					</Button.ToolTip>
+				</Button>
+				<Button Name="allWorking" Content="All time is working time" Margin="3" Padding="2" VerticalAlignment="Top" Click="allWorking_Click">
+					<Button.ToolTip>
+						Clear nonworking time definitions from the project
+					</Button.ToolTip>
+				</Button>
+				<TextBlock Text="Relative view date: " Margin="3" VerticalAlignment="Center"/>
+				<ui:DateTimePicker Name="datePicker" VerticalAlignment="Center" Background="White" Width="90" Margin="3"
+								   DisplayDate="{Binding ElementName=activityView, Path=RelativeTimelineDate, Mode=TwoWay}">
+					<ui:DateTimePicker.ToolTip>
+						Control the view's Relative start date.
+					</ui:DateTimePicker.ToolTip>
+				</ui:DateTimePicker>
+			</StackPanel>
+
+			<WrapPanel Orientation="Horizontal">
+				<StackPanel Orientation="Vertical" Margin="3">
+					<TextBlock Text="NonWorkingDays:" Margin="3" />
+					<ListBox Name="nonWorkingDaysList" Margin="3" />
+				</StackPanel>
+				<StackPanel Orientation="Vertical" Margin="3">
+					<TextBlock Text="NonWorkingHours:" Margin="3" />
+					<ListBox Name="nonWorkingHoursList" Margin="3"/>
+				</StackPanel>
+
+				<StackPanel Orientation="Vertical" Margin="3">
+					<CheckBox Content="Allow auto scroll" Margin="3" Padding="2" Name="autoscrollCheckBox" IsChecked="True">
+						<CheckBox.ToolTip>
+							Specifies whether items in the chart are allowed to scroll automatically.
+						</CheckBox.ToolTip>
+					</CheckBox>
+					<CheckBox Content="Allow infinite scroll" Margin="3" Padding="2" Name="infinitescrollCheckBox" IsChecked="True">
+						<CheckBox.ToolTip>
+							Specifies whether infinite scroll is enabled for the chart.
+						</CheckBox.ToolTip>
+					</CheckBox>
+					<CheckBox Content="Show popups" Padding="2" Margin="3" Name="popupsCheckBox" IsChecked="True">
+						<CheckBox.ToolTip>
+							Specifies whether item popups are enabled for the chart.
+						</CheckBox.ToolTip>
+					</CheckBox>
+				</StackPanel>
+				<GroupBox Header="Timeline header">
+					<StackPanel Orientation="Horizontal">
+						<StackPanel Orientation="Vertical" Margin="3">
+							<StackPanel Orientation="Horizontal">
+								<TextBlock Margin="3" Text="Timeline cell width: "/>
+								<Slider Name="cellWidthSlider" MinWidth="100" Minimum="10" Maximum="100" SmallChange="1" LargeChange="10" Value="40"/>
+							</StackPanel>
+							<StackPanel Orientation="Horizontal">
+								<TextBlock Margin="3" Text="Timelines: "/>
+								<RadioButton Name="oneTimeline"  Content="1" Margin="5,3" GroupName="timelinesRadio" Checked="timelinesCount_Checked"  />
+								<RadioButton Name="twoTimelines" Content="2" Margin="5,3" GroupName="timelinesRadio" Checked="timelinesCount_Checked" />
+								<RadioButton Name="threeTimelines" Content="3" Margin="5,3" IsChecked="True" GroupName="timelinesRadio" Checked="timelinesCount_Checked" />
+							</StackPanel>
+							<CheckBox Content="Allow drill" Padding="2" Name="allowDrillTHCheckBox" Margin="3" IsChecked="True">
+								<CheckBox.ToolTip>
+									Specifies whether changing the time resoultion in the chart is allowed.
+								</CheckBox.ToolTip>
+							</CheckBox>
+						</StackPanel>
+						<StackPanel Orientation="Horizontal" Margin="3">
+							<StackPanel Orientation="Vertical">
+								<ComboBox Name="timelinesettings" VerticalAlignment="Top" MinWidth="150" SelectionChanged="timelinesettings_SelectionChanged" ToolTip="Select a timeline to view/change its settings">
+									<ComboBoxItem Content="BottomTimelineSettings"/>
+									<ComboBoxItem Content="MiddleTimelineSettings"/>
+									<ComboBoxItem Content="TopTimelineSettings"/>
+								</ComboBox>
+								<Button Name="updateSettings" Content="Update settings" Margin="0,3" Click="updateSettings_Click">
+									<Button.ToolTip>
+										Update the currently selected timeline settings
+									</Button.ToolTip>
+								</Button>
+							</StackPanel>
+							<Grid Margin="3,0" >
+								<Grid.ColumnDefinitions>
+									<ColumnDefinition />
+									<ColumnDefinition Width="70" />
+								</Grid.ColumnDefinitions>
+								<Grid.RowDefinitions>
+									<RowDefinition />
+									<RowDefinition />
+									<RowDefinition />
+								</Grid.RowDefinitions>
+								<TextBlock VerticalAlignment="Center" Margin="3" Grid.Column="0" Grid.Row="0" Text="Time unit: " />
+								<ComboBox Name="timeunit" VerticalAlignment="Center" Margin="3" Grid.Column="1" Grid.Row="0">
+									<ComboBoxItem Content="Minute"/>
+									<ComboBoxItem Content="Hour"/>
+									<ComboBoxItem Content="Day"/>
+									<ComboBoxItem Content="Week"/>
+									<ComboBoxItem Content="Month"/>
+									<ComboBoxItem Content="Year"/>
+								</ComboBox>
+								<TextBlock VerticalAlignment="Center" Margin="3" Grid.Column="0" Grid.Row="1" Text="Unit count: " />
+								<TextBox Name="unitcount" VerticalAlignment="Center" Margin="3" Grid.Column="1" Grid.Row="1" PreviewTextInput="unitcount_PreviewTextInput"/>
+								<TextBlock VerticalAlignment="Center" Margin="3" Grid.Column="0" Grid.Row="2" Text="Format: " />
+								<TextBox Name="format" VerticalAlignment="Center" Margin="3" Grid.Column="1" Grid.Row="2"/>
+							</Grid>
+						</StackPanel>
+					</StackPanel>
+				</GroupBox>
+			</WrapPanel>
+		</StackPanel>
+	</Grid>
+</Window>

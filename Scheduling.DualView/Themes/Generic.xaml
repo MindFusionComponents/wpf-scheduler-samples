@@ -1,0 +1,85 @@
+﻿<ResourceDictionary
+	xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+	xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:planner="http://mindfusion.eu/scheduling/wpf"
+	xmlns:local="clr-namespace:MindFusion.Scheduling.Wpf.Samples.CS.DualView">
+
+	<planner:VisibleConverter x:Key="visibleConverter" />
+	
+	<Style TargetType="{x:Type local:CustomCellPresenter}">
+
+		<Style.Triggers>
+
+			<DataTrigger Binding="{Binding StyleKey, RelativeSource={RelativeSource Self}}" Value="WithHeader">
+				<Setter Property="Template">
+					<Setter.Value>
+						<ControlTemplate TargetType="{x:Type local:CustomCellPresenter}">
+							<Border
+								DataContext="{Binding RelativeSource={RelativeSource TemplatedParent}}"
+								BorderBrush="{Binding CellStyle.BorderBrush}"
+								BorderThickness="{Binding CellStyle.BorderThickness}"
+								Background="{Binding Background}"
+								Margin="{Binding CellStyle.Margin}">
+								<Grid>
+									<Border
+										BorderBrush="{Binding CellHeaderStyle.BorderBrush}"
+										BorderThickness="{Binding CellHeaderStyle.BorderThickness}"
+										Background="{Binding CellHeaderStyle.Background}"
+										Margin="{Binding CellHeaderStyle.Margin}"
+										Width="{Binding HeaderWidth}"
+										Height="{Binding HeaderHeight}"
+										VerticalAlignment="{Binding HeaderVerticalAlignment}"
+										HorizontalAlignment="{Binding HeaderHorizontalAlignment}">
+									</Border>
+									<Border Visibility="{Binding Path=IsTodayCell, RelativeSource={RelativeSource TemplatedParent},
+											Converter={StaticResource visibleConverter}, ConverterParameter=true}"
+										Margin="{Binding CellHeaderStyle.Margin}"
+										Width="{Binding HeaderWidth}"
+										Height="{Binding HeaderHeight}"
+										VerticalAlignment="{Binding HeaderVerticalAlignment}"
+										HorizontalAlignment="{Binding HeaderHorizontalAlignment}">
+										<Border Visibility="{Binding Path=CellSettings.ShowToday, RelativeSource={RelativeSource TemplatedParent}, 
+										        Converter={StaticResource visibleConverter}, ConverterParameter=true}"
+											BorderBrush="{Binding CellSettings.TodayBrush}"
+									        BorderThickness="{Binding CellHeaderStyle.BorderThickness}"
+									        Background="{Binding CellSettings.TodayFillBrush}">
+										</Border>
+									</Border>
+									<Border										
+										BorderThickness="{Binding CellHeaderStyle.BorderThickness}"										
+										Margin="{Binding CellHeaderStyle.Margin}"
+										Width="{Binding HeaderWidth}"
+										Height="{Binding HeaderHeight}"
+										VerticalAlignment="{Binding HeaderVerticalAlignment}"
+										HorizontalAlignment="{Binding HeaderHorizontalAlignment}">
+										<TextBlock
+											FontFamily="{Binding CellHeaderStyle.FontFamily}"
+											FontSize="{Binding CellHeaderStyle.FontSize}"
+											FontStretch="{Binding CellHeaderStyle.FontStretch}"
+											FontStyle="{Binding CellHeaderStyle.FontStyle}"
+											FontWeight="{Binding FontWeight}"
+											Foreground="{Binding CellHeaderStyle.Foreground}"
+											TextAlignment="{Binding CellHeaderStyle.TextAlignment}"
+											VerticalAlignment="{Binding CellHeaderStyle.VerticalAlignment}"
+											HorizontalAlignment="{Binding CellHeaderStyle.HorizontalAlignment}"
+											Margin="{Binding CellHeaderStyle.ContentMargin}"
+											Text="{TemplateBinding HeaderText}">
+											<TextBlock.LayoutTransform>
+												<RotateTransform Angle="{Binding HeaderTextRotation}" />
+											</TextBlock.LayoutTransform>
+										</TextBlock>
+									</Border>
+									<Image Name="hiddenItemsCue" Source="pack://application:,,,/MindFusion.Scheduling.Wpf;component/Resources/MoreDown.png" Margin="0,0,1,1" HorizontalAlignment="Right" Visibility="{Binding HiddenItemsCueVisibility}" VerticalAlignment="Bottom" Width="14" Height="7" Stretch="None" SnapsToDevicePixels="True" />
+								</Grid>
+							</Border>
+
+						</ControlTemplate>
+					</Setter.Value>
+				</Setter>
+			</DataTrigger>
+
+		</Style.Triggers>
+
+	</Style>
+
+</ResourceDictionary>

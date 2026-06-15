@@ -1,0 +1,10 @@
+﻿<Window x:Class="MindFusion.Scheduling.Wpf.Samples.CS.ICalendarFormat.LicenseWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="DDay.iCal License" Height="560" Width="480" Icon="/ICalendarFormat;component/App.ico" WindowStartupLocation="CenterOwner">
+    <Grid>
+		<ScrollViewer HorizontalScrollBarVisibility="Auto">
+			<TextBlock x:Name="content"></TextBlock>
+		</ScrollViewer>
+	</Grid>
+</Window>

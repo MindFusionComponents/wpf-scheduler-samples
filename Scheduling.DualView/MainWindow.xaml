@@ -1,0 +1,37 @@
+﻿<Window x:Class="MindFusion.Scheduling.Wpf.Samples.CS.DualView.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:planner="http://mindfusion.eu/scheduling/wpf"
+    Title="MindFusion.Scheduling for WPF Sample: Dual View" Height="648" Width="642" Icon="/DualView;component/App.ico">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="230*" />
+            <ColumnDefinition Width="390*" />
+        </Grid.ColumnDefinitions>
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="70" />
+            <RowDefinition />
+        </Grid.RowDefinitions>
+
+        <ScrollViewer Grid.ColumnSpan="2">
+			<TextBlock TextWrapping="Wrap" Padding="0" Margin="4">
+				Select dates in the Month calendar to the left to edit the appointments in these days
+				in the Timetable schedule to the right.
+			</TextBlock>
+		</ScrollViewer>
+
+		<planner:Calendar Grid.Column="1" Grid.Row="1"  Name="_schedule" Theme="Silver" CurrentView="Timetable" />
+
+		<planner:Calendar Grid.Row="1" Name="_calendar" CurrentView="MonthRange" Theme="Silver"
+			CellPresenterCreating="_calendar_CellPresenterCreating">
+			<planner:Calendar.MonthRangeSettings>
+				<planner:MonthRangeSettings NumberOfMonths="2" VisibleRows="2" MonthsPerRow="1" />
+			</planner:Calendar.MonthRangeSettings>
+			<planner:Calendar.Selection>
+				<planner:Selection AllowMultiple="False" Changed="Selection_Changed" />
+			</planner:Calendar.Selection>
+		</planner:Calendar>
+
+	</Grid>
+</Window>

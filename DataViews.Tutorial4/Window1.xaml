@@ -1,0 +1,16 @@
+﻿<Window x:Class="MindFusion.DataViews.Wpf.Samples.CS.Tutorial4.Window1"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:dataviews="http://mindfusion.eu/dataviews/wpf"
+        Title="Window1"	WindowState="Maximized"	Width="800" Height="600">
+	<Grid>
+		<Grid.RowDefinitions>
+			<RowDefinition />
+			<RowDefinition />
+		</Grid.RowDefinitions>
+		<!-- Add an activity chart to the form -->
+		<dataviews:ActivityChart Name="activityView" Grid.Row="0"/>
+		<!-- Add a resource chart to the form -->
+		<dataviews:ResourceChart Name="resourceView" Grid.Row="1"/>
+	</Grid>
+</Window>

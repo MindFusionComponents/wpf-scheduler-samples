@@ -1,0 +1,77 @@
+﻿<Window x:Class="MindFusion.Scheduling.Wpf.Samples.CS.Highlighting.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:planner="http://mindfusion.eu/scheduling/wpf"
+    Title="MindFusion.Scheduling for WPF Sample: Highlighting" Height="647" Width="640" Icon="/Highlighting;component/App.ico">
+    <Grid>
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="70" />
+            <RowDefinition />
+        </Grid.RowDefinitions>
+
+        <Menu Name="_mainMenu">
+            <MenuItem Name="_menuView" Header="View" SubmenuOpened="_menuView_SubmenuOpened">
+                <MenuItem Name="_menuSingleMonth" Header="Single Month" Click="_menuSingleMonth_Click" />
+                <MenuItem Name="_menuList" Header="List" Click="_menuList_Click" />
+                <MenuItem Name="_menuTimetable" Header="Timetable" Click="_menuTimetable_Click" />
+            </MenuItem>
+            <MenuItem Name="_menuPosition" Header="Position" SubmenuOpened="_menuPosition_SubmenuOpened">
+                <MenuItem Name="_menuAtCursor" Header="At Cursor" Click="_menuAtCursor_Click" />
+                <MenuItem Name="_menuAtCellBorder" Header="At Cell Border" Click="_menuAtCellBorder_Click" />
+            </MenuItem>
+        </Menu>
+
+		<ScrollViewer Grid.Row="1">
+			<TextBlock TextWrapping="Wrap" Padding="0" Margin="4">
+				Change the view and the relative position of the context menu from the 'View' and
+				'Position' menus respectively.<LineBreak />
+				Right-click on any cell in the view below to highlight this cell and to bring a
+				context menu, aligned with the border of the clicked cell.
+			</TextBlock>
+		</ScrollViewer>
+
+		<planner:Calendar Grid.Row="2" Name="calendar" CurrentView="SingleMonth" Theme="Light"
+			DateClick="calendar_DateClick" MouseDown="calendar_MouseDown">
+			<planner:Calendar.MonthSettings>
+				<planner:MonthSettings>
+					<planner:MonthSettings.SelectedElementsStyle>
+						<planner:CalendarStyle Background="Yellow" />
+					</planner:MonthSettings.SelectedElementsStyle>
+					<planner:MonthSettings.SelectedElementsHeaderStyle>
+						<planner:CalendarStyle Background="Yellow" Foreground="Black" />
+					</planner:MonthSettings.SelectedElementsHeaderStyle>
+				</planner:MonthSettings>
+			</planner:Calendar.MonthSettings>
+			<planner:Calendar.WeekRangeSettings>
+				<planner:WeekRangeSettings>
+					<planner:WeekRangeSettings.SelectedElementsStyle>
+						<planner:CalendarStyle Background="Yellow" />
+					</planner:WeekRangeSettings.SelectedElementsStyle>
+					<planner:WeekRangeSettings.SelectedElementsHeaderStyle>
+						<planner:CalendarStyle Background="Yellow" Foreground="Black" />
+					</planner:WeekRangeSettings.SelectedElementsHeaderStyle>
+				</planner:WeekRangeSettings>
+			</planner:Calendar.WeekRangeSettings>
+			<planner:Calendar.ListViewSettings>
+				<planner:ListViewSettings>
+					<planner:ListViewSettings.SelectedElementsStyle>
+						<planner:CalendarStyle Background="Yellow" />
+					</planner:ListViewSettings.SelectedElementsStyle>
+					<planner:ListViewSettings.SelectedElementsHeaderStyle>
+						<planner:CalendarStyle Background="Yellow" Foreground="Black" />
+					</planner:ListViewSettings.SelectedElementsHeaderStyle>
+				</planner:ListViewSettings>
+			</planner:Calendar.ListViewSettings>
+			<planner:Calendar.TimetableSettings>
+				<planner:TimetableSettings>
+					<planner:TimetableSettings.SelectedElementsStyle>
+						<planner:CalendarStyle Background="Yellow" />
+					</planner:TimetableSettings.SelectedElementsStyle>
+				</planner:TimetableSettings>
+			</planner:Calendar.TimetableSettings>
+		</planner:Calendar>
+
+	</Grid>
+</Window>
